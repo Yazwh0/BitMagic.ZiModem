@@ -4,7 +4,10 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>ZiModem.Net</RootNamespace>
+    <RootNamespace>BitMagic.ZiModem.Net</RootNamespace>
+    <PackageId>BitMagic.ZiModem.Net</PackageId>
+    <Title>BitMagic ZiModem</Title>
+    <Description>C# binding for zimodem running as a host library, giving a Hayes-compatible Wi-Fi modem with no ESP32 needed.</Description>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
@@ -33,12 +36,26 @@
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)..\..\build\native\bin\zimodem_host.dll" Condition="Exists('$(MSBuildThisFileDirectory)..\..\build\native\bin\zimodem_host.dll')" Pack="true" PackagePath="runtimes/win-x64/native/zimodem_host.dll" Link="runtimes/win-x64/native/zimodem_host.dll" CopyToOutputDirectory="PreserveNewest" />
 
-    <None Include="$(MSBuildThisFileDirectory)..\..\build\native\bin\libzimodem_host.so" Condition="Exists('$(MSBuildThisFileDirectory)..\..\build\native\bin\libzimodem_host.so')" Pack="true" PackagePath="runtimes/linux-x64/native/libzimodem_host.so" Link="runtimes/linux-x64/native/libzimodem_host.so" CopyToOutputDirectory="PreserveNewest" />
+    <!-- build/native-linux wins when both exist: BitMagic's CI leaves the ms_abi build
+         (ZIMODEM_HOST_MSABI=ON, for the emulator core's MASM) in build/native/bin and puts
+         a normal SysV build, which is what these P/Invokes need, in build/native-linux/bin. -->
+    <None Include="$(MSBuildThisFileDirectory)..\..\build\native\bin\libzimodem_host.so" Condition="Exists('$(MSBuildThisFileDirectory)..\..\build\native\bin\libzimodem_host.so') and !Exists('$(MSBuildThisFileDirectory)..\..\build\native-linux\bin\libzimodem_host.so')" Pack="true" PackagePath="runtimes/linux-x64/native/libzimodem_host.so" Link="runtimes/linux-x64/native/libzimodem_host.so" CopyToOutputDirectory="PreserveNewest" />
 
     <None Include="$(MSBuildThisFileDirectory)..\..\build\native-linux\bin\libzimodem_host.so" Condition="Exists('$(MSBuildThisFileDirectory)..\..\build\native-linux\bin\libzimodem_host.so')" Pack="true" PackagePath="runtimes/linux-x64/native/libzimodem_host.so" Link="runtimes/linux-x64/native/libzimodem_host.so" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- GPL-3.0 overall (LICENSE.txt comes from BitMagic's Directory.Build.targets when packed
+       there). The native libraries contain Apache-2.0 zimodem/mbedTLS and BSD-3 libssh2
+       code, whose licences require their notices to travel with the binaries. -->
   <ItemGroup>
-    <ProjectReference Include="..\..\native\ZiModemHost.vcxproj" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)..\..\licenses\Apache-2.0.txt" Pack="true" PackagePath="licenses\" Visible="false" />
+  </ItemGroup>
+
+  <!-- Build-order only, and out of Release (like BitMagic.X16Emulator.csproj): the dotnet
+       CLI can't load a .vcxproj (MSB4278), so `dotnet pack -c Release` must not touch it.
+       Release builds the native host separately and picks it up via the items above. -->
+  <ItemGroup Condition=" '$(Configuration)' != 'Release' and '$(SkipNativeProjectReferences)' != 'true' ">
+    <ProjectReference Include="..\..\native\ZiModemHost.vcxproj" ReferenceOutputAssembly="false" OutputItemType="none" Private="false" />
   </ItemGroup>
 
 </Project>

@@ -621,7 +621,7 @@ queue push, consumed by the background thread's next `loop()` iteration).
   sketched here: correct and simple for every consumer built so far, but a caller
   needing UI-thread affinity must marshal there itself. Documented in the class's XML
   remarks.
-- **RID-aware native asset resolution**, done: `ZiModem.Net.csproj` copies each
+- **RID-aware native asset resolution**, done: `BitMagic.ZiModem.Net.csproj` copies each
   platform's native binary into its own `runtimes/<rid>/native/` subfolder of the build
   output (`win-x64`/`linux-x64`), and `NativeLibraryResolver.cs` registers a custom
   `DllImportResolver` that loads the one matching the running OS. This replaced an
@@ -712,7 +712,7 @@ Actual design (revised twice from the original sketch based on real testing feed
   `ioctlsocket`/`FIONREAD` vs `ioctl`/`FIONREAD`) turned out small enough to keep as
   `#ifdef _WIN32` blocks within shared files rather than splitting into parallel
   directory trees.
-- `managed/ZiModem.Net.csproj` copies each platform's native binary from its CMake
+- `managed/BitMagic.ZiModem.Net.csproj` copies each platform's native binary from its CMake
   build output directory into `runtimes/<rid>/native/` (see §9) — checks both
   `build/native/bin` (a single-OS build directory, e.g. a dedicated CI runner) and
   `build/native-linux/bin` (this repo's local convention for a Linux build living

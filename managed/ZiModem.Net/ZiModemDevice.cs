@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace ZiModem.Net;
+namespace BitMagic.ZiModem.Net;
 
 /// <summary>
 /// Managed wrapper around the native zimodem_host C ABI (native/wrapper/include/zimodem_host.h).

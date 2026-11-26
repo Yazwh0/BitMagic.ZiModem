@@ -77,11 +77,11 @@ a real TCP dial and bidirectional data passthrough).
 ### Building the managed side
 
 ```
-dotnet build managed/ZiModem.Net/ZiModem.Net.csproj
+dotnet build managed/ZiModem.Net/BitMagic.ZiModem.Net.csproj
 dotnet build tools/ZiModem.Console/ZiModem.Console.csproj
 ```
 
-`ZiModem.Net.csproj` copies each platform's native binary from the CMake build output
+`BitMagic.ZiModem.Net.csproj` copies each platform's native binary from the CMake build output
 into its own `runtimes/<rid>/native/` folder automatically, and picks the right one at
 run time based on the OS you're actually running on — so a machine with both a Windows
 and a Linux build present (e.g. this repo under WSL) works correctly either way. Actual

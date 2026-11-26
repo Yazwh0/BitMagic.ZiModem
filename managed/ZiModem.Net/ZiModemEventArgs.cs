@@ -1,4 +1,4 @@
-namespace ZiModem.Net;
+namespace BitMagic.ZiModem.Net;
 
 /// <summary>
 /// Modem control-line pin numbers for <see cref="ZiModemDevice.SetPin"/> and

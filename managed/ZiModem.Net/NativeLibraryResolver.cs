@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 
-namespace ZiModem.Net;
+namespace BitMagic.ZiModem.Net;
 
 // Resolves the "zimodem_host" DllImport to the correct platform-specific binary under
 // runtimes/<rid>/native/ next to this assembly, instead of relying on the OS loader's
@@ -12,7 +12,7 @@ namespace ZiModem.Net;
 // Windows' C:\...), so whichever platform's native binary was copied there last silently
 // overwrote the other's. Routing both platforms' binaries into their own
 // runtimes/<rid>/native/ subfolder (the same layout a real NuGet package with native
-// assets uses -- see ZiModem.Net.csproj's Pack/PackagePath) means they can coexist on
+// assets uses -- see BitMagic.ZiModem.Net.csproj's Pack/PackagePath) means they can coexist on
 // disk at the same time, and this resolver is what picks the right one at load time.
 internal static class NativeLibraryResolver
 {
@@ -46,7 +46,7 @@ internal static class NativeLibraryResolver
             throw new DllNotFoundException(
                 $"Could not find '{fileName}' at '{path}'. Expected a native asset laid out under " +
                 $"runtimes/{rid}/native/ next to {assembly.GetName().Name}.dll -- did the native build " +
-                "for this platform run, and did ZiModem.Net.csproj's build pick it up?");
+                "for this platform run, and did BitMagic.ZiModem.Net.csproj's build pick it up?");
         }
 
         return NativeLibrary.Load(path);

@@ -13,7 +13,7 @@
   <ItemGroup>
     <!-- Project reference (not the NuGet package) so this always runs against the
          current build. See docs/native-wrapper-spec.md section 9.1. -->
-    <ProjectReference Include="..\..\managed\ZiModem.Net\ZiModem.Net.csproj" />
+    <ProjectReference Include="..\..\managed\ZiModem.Net\BitMagic.ZiModem.Net.csproj" />
   </ItemGroup>
 
 </Project>

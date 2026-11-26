@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace ZiModem.Net;
+namespace BitMagic.ZiModem.Net;
 
 // Mirrors native/wrapper/include/zimodem_host.h exactly. Never expose this class
 // publicly -- ZiModemDevice is the only supported entry point (see its own file for why:

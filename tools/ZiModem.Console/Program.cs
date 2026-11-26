@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using ZiModem.Net;
+using BitMagic.ZiModem.Net;
 
 bool showLog = args.Any(a => a is "--log" or "-v" or "--verbose");
 List<int> echoPorts = ParseEchoPorts(args);
